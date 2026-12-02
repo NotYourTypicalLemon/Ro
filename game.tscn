@@ -3,7 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://fwi0guhm7wk" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://bqu7rcqy5trtq" path="res://gun.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://dfd3563xsb5h0" path="res://scripts/camera_2d.gd" id="2_eow3j"]
-[ext_resource type="Resource" uid="uid://de0ggmr2tcuvv" path="res://resources/Weapons/Pistol.tres" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://bp0dqj66ncn1n" path="res://scripts/Weapon_data.gd" id="2_xfvwf"]
+[ext_resource type="Resource" uid="uid://de0ggmr2tcuvv" path="res://resources/Weapons/AK47.tres" id="4_bnpwn"]
+[ext_resource type="Resource" uid="uid://ctb85v5pygsol" path="res://resources/Weapons/Shotgun.tres" id="4_dhpj7"]
+[ext_resource type="Resource" uid="uid://c1inxhkbvwn0y" path="res://resources/Weapons/Sniper_rifle.tres" id="5_dhpj7"]
 [ext_resource type="Texture2D" uid="uid://2ugdokdowj1b" path="res://assets/fantasy_ [version 2.0]/forest_/forest_.png" id="6_ryrav"]
 [ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="7_vef74"]
 [ext_resource type="Resource" uid="uid://dt0rionbt2e4e" path="res://resources/Enemies/orc.tres" id="8_hve3p"]
@@ -196,13 +199,15 @@ sources/0 = SubResource("TileSetAtlasSource_eow3j")
 [node name="game" type="Node2D" unique_id=947835598]
 
 [node name="player" parent="." unique_id=750423580 instance=ExtResource("1_80nbo")]
+additional_weapon_data = Array[ExtResource("2_xfvwf")]([ExtResource("5_dhpj7"), ExtResource("4_dhpj7")])
+gun_hold_distance = 10.0
 acceleration_speed = 600.0
 iframe_duration = 0.001
 xp_growth_multiplier = 1.2
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1320965223]
 scale = Vector2(3.3333333, 3.3333333)
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(1.8, 1.8)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
@@ -213,9 +218,9 @@ position = Vector2(0, 5)
 
 [node name="gun" parent="player" unique_id=1949073944 groups=["gun"] instance=ExtResource("2_e2o6t")]
 z_index = 1
-position = Vector2(6, 4)
-scale = Vector2(0.7, 0.7)
-weapon_data = ExtResource("3_fc0e3")
+position = Vector2(14.999999, 4)
+scale = Vector2(0.4, 0.4)
+weapon_data = ExtResource("4_bnpwn")
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=557136533]
 z_index = -1000

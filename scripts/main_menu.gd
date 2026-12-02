@@ -285,19 +285,85 @@ func _start_run() -> void:
 	knight.play("run")
 	bubble_label.text = RUN_LINE
 	bubble.size = Vector2.ZERO
+
 	for b: Button in [play_button, continue_button, upgrades_button, settings_button, quit_button]:
 		b.disabled = true
 
 	var exit_x := size.x + 160.0 * s
 	var tween := create_tween().set_parallel(true)
-	tween.tween_property(knight, "position:x", exit_x, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(shadow, "position:x", exit_x, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	tween.tween_property(knight, "position:x", exit_x, 0.8)\
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	tween.tween_property(shadow, "position:x", exit_x, 0.8)\
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
 	tween.tween_property(bubble, "modulate:a", 0.0, 0.2)
-	tween.chain().tween_callback(_load_game)
+
+	# Start the split transition immediately.
+	call_deferred("_load_game")
 
 
 func _load_game() -> void:
-	var err := get_tree().change_scene_to_file(game_scene_path)
+	var tree := get_tree()
+	var viewport_size := get_viewport().get_visible_rect().size
+	var half_height := viewport_size.y * 0.5
+
+	# Create an overlay that survives the scene change.
+	var transition_layer := CanvasLayer.new()
+	transition_layer.layer = 100
+	tree.root.add_child(transition_layer)
+
+	# Top half.
+	var top_panel := ColorRect.new()
+	top_panel.color = MenuUI.DROP
+	top_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_panel.position = Vector2(0.0, -half_height)
+	top_panel.size = Vector2(viewport_size.x, half_height)
+	transition_layer.add_child(top_panel)
+
+	# Bottom half.
+	var bottom_panel := ColorRect.new()
+	bottom_panel.color = MenuUI.DROP
+	bottom_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom_panel.position = Vector2(0.0, viewport_size.y)
+	bottom_panel.size = Vector2(viewport_size.x, half_height)
+	transition_layer.add_child(bottom_panel)
+
+	# Close: both halves slide towards the centre.
+	var close_tween := transition_layer.create_tween().set_parallel(true)
+
+	close_tween.tween_property(
+		top_panel, "position:y", 0.0, 0.8
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+
+	close_tween.tween_property(
+		bottom_panel, "position:y", half_height, 0.8
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+
+	await close_tween.finished
+
+	# Open: reveal the newly loaded game scene.
+	var open_transition := func() -> void:
+		var open_tween := transition_layer.create_tween().set_parallel(true)
+
+		open_tween.tween_property(
+			top_panel, "position:y", -half_height, 0.42
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+		open_tween.tween_property(
+			bottom_panel, "position:y", viewport_size.y, 0.42
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+		open_tween.finished.connect(transition_layer.queue_free)
+
+	# Wait until the new scene is ready before opening the panels.
+	tree.scene_changed.connect(open_transition, CONNECT_ONE_SHOT)
+
+	var err := tree.change_scene_to_file(game_scene_path)
+
 	if err != OK:
+		tree.scene_changed.disconnect(open_transition)
+		transition_layer.queue_free()
 		push_warning("MainMenu: could not load the game scene (error %d)" % err)
 		_leaving = false

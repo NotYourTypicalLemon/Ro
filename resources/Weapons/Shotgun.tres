@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ctb85v5pygsol"]
+
+[ext_resource type="Script" uid="uid://bp0dqj66ncn1n" path="res://scripts/Weapon_data.gd" id="1_081ni"]
+[ext_resource type="Texture2D" uid="uid://dfyavsa8axv0b" path="res://assets/free-guns-pixel-art/Shotgun-2.png" id="2_1bfsg"]
+
+[resource]
+script = ExtResource("1_081ni")
+weapon_name = "Shotgun"
+weapon_type = 2
+weapon_texture = ExtResource("2_1bfsg")
+fire_rate = 1.0
+crit_multiplier = 1.2
+multishot_multiplier = 5
+multishot_chance = 100.0
+bullet_spread = 12.0
+pierecing_count = 0
+reload_type = 1
+metadata/_custom_type_script = "uid://bp0dqj66ncn1n"

@@ -20,6 +20,7 @@ var chain_damage_ratio: float = 0.6
 func _ready() -> void:
 	bullet_life_time.one_shot = true
 	bullet_life_time.start()
+
 	_build_effect_visuals()
 
 

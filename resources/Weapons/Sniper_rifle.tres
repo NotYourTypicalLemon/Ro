@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c1inxhkbvwn0y"]
+
+[ext_resource type="Script" uid="uid://bp0dqj66ncn1n" path="res://scripts/Weapon_data.gd" id="1_k5bxb"]
+[ext_resource type="Texture2D" uid="uid://bxjw4lfyiks8i" path="res://assets/free-guns-pixel-art/Sniper-rifle-3.png" id="2_aj4ns"]
+
+[resource]
+script = ExtResource("1_k5bxb")
+weapon_name = "Sniper"
+weapon_type = 1
+weapon_texture = ExtResource("2_aj4ns")
+damage = 150
+fire_rate = 1.0
+crit_multiplier = 2.0
+bullet_spread = 0.0
+pierecing_count = 1
+screen_shake_amount = 0.8
+metadata/_custom_type_script = "uid://bp0dqj66ncn1n"

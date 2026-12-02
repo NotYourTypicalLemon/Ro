@@ -5,6 +5,7 @@ class_name WeaponData
 @export var weapon_name: String = "Pistol"
 enum WeaponType {ASSAULT_RIFLE, SNIPER_RIFLE, SHOTGUN, SPECIAL}
 @export var weapon_type: WeaponType = WeaponType.ASSAULT_RIFLE
+@export var weapon_texture: Texture2D
 
 
 @export_group("Combat Statistics")

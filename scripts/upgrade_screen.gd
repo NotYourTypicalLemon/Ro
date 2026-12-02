@@ -92,24 +92,40 @@ func _close() -> void:
 
 func _on_card_picked(upgrade: UpgradeData, tier: int) -> void:
 	var special: int = int(upgrade.get("special_effect")) if upgrade.get("special_effect") != null else 0
+
 	if special != 0:
 		var effects_node: UpgradeEffects = null
+
 		for child in player.get_children():
 			if child is UpgradeEffects:
 				effects_node = child as UpgradeEffects
 				break
+
 		if effects_node != null:
 			effects_node.apply_special_upgrade(upgrade, tier)
+
 	else:
 		var target_type: int = int(upgrade.get("target")) if upgrade.get("target") != null else 0
-		if target_type == 1: # PLAYER
+
+		if target_type == UpgradeData.Target.PLAYER:
 			if player.has_method("apply_upgrade"):
 				player.apply_upgrade(upgrade, tier)
+
 		else:
-			if player.get("gun") != null and player.gun.has_method("apply_upgrade"):
-				player.gun.apply_upgrade(upgrade, tier)
+			# Apply the upgrade to EVERY weapon.
+			var weapons: Array = player.get("weapon_slots")
+
+			if weapons.is_empty():
+				# Fallback if weapon slots haven't been initialized.
+				if player.get("gun") != null:
+					player.gun.apply_upgrade(upgrade, tier)
+			else:
+				for weapon in weapons:
+					if is_instance_valid(weapon):
+						weapon.apply_upgrade(upgrade, tier)
 
 	print("Picked upgrade: ", upgrade.title, " (", UpgradeData.RARITY_NAMES[tier], ")")
+
 	_open_next()
 
 

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bgcyo8jpcivob"]
 
-[ext_resource type="Script" uid="uid://q87ejr0kw6h" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Script" uid="uid://02jnir73unc8" path="res://scripts/main_menu.gd" id="1"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1281853650]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

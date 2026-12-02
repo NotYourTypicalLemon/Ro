@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cos63uhr626mc"]
+
+[ext_resource type="Script" uid="uid://bp0dqj66ncn1n" path="res://scripts/Weapon_data.gd" id="1_0yb2m"]
+[ext_resource type="Texture2D" uid="uid://cipyam5jc6fmb" path="res://assets/free-guns-pixel-art/SMG-1.png" id="2_s0mxr"]
+
+[resource]
+script = ExtResource("1_0yb2m")
+weapon_name = "SMG"
+weapon_texture = ExtResource("2_s0mxr")
+damage = 20
+fire_rate = 0.05
+pierecing_count = 0
+metadata/_custom_type_script = "uid://bp0dqj66ncn1n"

@@ -1,3 +1,4 @@
+
 class_name Gun
 extends Sprite2D
 
@@ -9,9 +10,9 @@ extends Sprite2D
 const bullet_scene = preload("res://bullet.tscn")
 const MIN_FIRE_INTERVAL: float = 0.05
 const MAX_CRIT_TIER: int = 3
+
 var can_shoot: bool = true
 var is_crit: bool = false
-
 var current_damage: int
 var current_crit_chance: float
 var current_crit_multiplier: float
@@ -22,7 +23,6 @@ var current_multishot_multiplier: int
 var current_bullet_spread: float
 var current_max_piercing_count: int = 1
 
-# Elemental effects: chance is per BULLET, in percent (0-100)
 var current_fire_chance: float
 var current_burn_ratio: float
 var current_burn_tick_interval: float = 0.5
@@ -38,6 +38,13 @@ var _lightning_picks: int = 0
 
 
 func _ready() -> void:
+	if weapon_data == null:
+		push_error("Gun: No WeaponData assigned!")
+		return
+
+	if weapon_data.weapon_texture != null:
+		texture = weapon_data.weapon_texture
+
 	current_damage = weapon_data.damage
 	current_crit_chance = weapon_data.crit_chance
 	current_crit_multiplier = weapon_data.crit_multiplier
@@ -47,6 +54,7 @@ func _ready() -> void:
 	current_multishot_multiplier = weapon_data.multishot_multiplier
 	current_bullet_spread = weapon_data.bullet_spread
 	current_max_piercing_count = weapon_data.pierecing_count
+
 	current_fire_chance = weapon_data.fire_chance
 	current_burn_ratio = weapon_data.burn_damage_ratio
 	current_burn_tick_interval = 0.5
@@ -57,6 +65,12 @@ func _ready() -> void:
 	current_chain_damage_ratio = weapon_data.chain_damage_ratio
 
 	time_between_shot.wait_time = current_fire_rate
+
+
+# Enable or disable this weapon.
+func set_weapon_active(active: bool) -> void:
+	visible = active
+	set_process(active)
 
 
 func _process(_delta: float) -> void:
@@ -70,43 +84,65 @@ func _on_time_between_shot_timeout() -> void:
 func shoot() -> void:
 	if Input.is_action_pressed("shoot") and can_shoot:
 		camera_2d.apply_shake(weapon_data.screen_shake_amount)
+
 		var shot_tier := roll_tier(current_multishot_chance)
 		var shot_count := 1 + shot_tier * (maxi(1, current_multishot_multiplier) - 1)
+
 		for n in shot_count:
 			bullet_handling()
+
 		can_shoot = false
 
 		var effects := _get_upgrade_effects()
 		var interval_mult := effects.get_fire_interval_multiplier() if effects != null else 1.0
-		time_between_shot.wait_time = maxf(MIN_FIRE_INTERVAL, current_fire_rate * interval_mult)
+
+		time_between_shot.wait_time = maxf(
+			MIN_FIRE_INTERVAL,
+			current_fire_rate * interval_mult
+		)
 		time_between_shot.start()
 
 
 static func roll_tier(chance_percent: float, max_tier: int = -1) -> int:
 	var tier := int(chance_percent / 100.0)
 	var leftover := fmod(chance_percent, 100.0)
+
 	if randf_range(0.0, 100.0) < leftover:
 		tier += 1
+
 	tier = maxi(tier, 0)
+
 	if max_tier >= 0:
 		tier = mini(tier, max_tier)
+
 	return tier
 
 
 func bullet_handling() -> void:
 	var new_bullet = bullet_scene.instantiate()
 	new_bullet.max_piercing_count = current_max_piercing_count
+
 	var final_damage = current_damage
 
 	var crit_tier := roll_tier(current_crit_chance, MAX_CRIT_TIER)
+
 	if crit_tier > 0:
-		final_damage = roundi(current_damage * (1.0 + crit_tier * (current_crit_multiplier - 1.0)))
+		final_damage = roundi(
+			current_damage * (1.0 + crit_tier * (current_crit_multiplier - 1.0))
+		)
 
 	var effects := _get_upgrade_effects()
-	if effects != null:
-		final_damage = maxi(1, roundi(float(final_damage) * effects.consume_shot_damage_multiplier()))
 
-	var random_spread = deg_to_rad(randf_range(-current_bullet_spread, current_bullet_spread))
+	if effects != null:
+		final_damage = maxi(
+			1,
+			roundi(float(final_damage) * effects.consume_shot_damage_multiplier())
+		)
+
+	var random_spread = deg_to_rad(
+		randf_range(-current_bullet_spread, current_bullet_spread)
+	)
+
 	new_bullet.damage = final_damage
 	new_bullet.crit_tier = crit_tier
 	new_bullet.speed = current_bullet_speed
@@ -114,8 +150,10 @@ func bullet_handling() -> void:
 	if randf_range(0.0, 100.0) < current_fire_chance:
 		new_bullet.burn_ratio = current_burn_ratio
 		new_bullet.burn_tick_interval = current_burn_tick_interval
+
 	if randf_range(0.0, 100.0) < current_ice_chance:
 		new_bullet.slow_amount = current_slow_amount
+
 	if randf_range(0.0, 100.0) < current_lightning_chance:
 		new_bullet.chain_jumps = current_chain_count
 		new_bullet.chain_damage_ratio = current_chain_damage_ratio
@@ -127,15 +165,19 @@ func bullet_handling() -> void:
 
 func _get_upgrade_effects() -> UpgradeEffects:
 	var parent_node := get_parent()
+
 	if parent_node != null:
 		for child in parent_node.get_children():
 			if child is UpgradeEffects:
 				return child as UpgradeEffects
+
 	var player := get_tree().get_first_node_in_group("Player")
+
 	if player != null:
 		for child in player.get_children():
 			if child is UpgradeEffects:
 				return child as UpgradeEffects
+
 	return null
 
 
@@ -143,39 +185,95 @@ func apply_upgrade(upgrade: UpgradeData, tier: int = 0) -> void:
 	match upgrade.stat:
 		UpgradeData.Stat.DAMAGE:
 			current_damage = maxi(1, roundi(upgrade.apply_to(current_damage, tier)))
+
 		UpgradeData.Stat.FIRE_RATE:
-			current_fire_rate = maxf(MIN_FIRE_INTERVAL, upgrade.apply_to(current_fire_rate, tier))
+			current_fire_rate = maxf(
+				MIN_FIRE_INTERVAL,
+				upgrade.apply_to(current_fire_rate, tier)
+			)
 			time_between_shot.wait_time = current_fire_rate
+
 		UpgradeData.Stat.CRIT_CHANCE:
-			current_crit_chance = clampf(upgrade.apply_to(current_crit_chance, tier), 0.0, MAX_CRIT_TIER * 100.0)
+			current_crit_chance = clampf(
+				upgrade.apply_to(current_crit_chance, tier),
+				0.0,
+				MAX_CRIT_TIER * 100.0
+			)
+
 		UpgradeData.Stat.CRIT_MULTIPLIER:
 			current_crit_multiplier = upgrade.apply_to(current_crit_multiplier, tier)
+
 		UpgradeData.Stat.MULTISHOT_CHANCE:
-			current_multishot_chance = maxf(0.0, upgrade.apply_to(current_multishot_chance, tier))
+			current_multishot_chance = maxf(
+				0.0,
+				upgrade.apply_to(current_multishot_chance, tier)
+			)
+
 		UpgradeData.Stat.MULTISHOT_COUNT:
-			current_multishot_multiplier = maxi(1, roundi(upgrade.apply_to(current_multishot_multiplier, tier)))
+			current_multishot_multiplier = maxi(
+				1,
+				roundi(upgrade.apply_to(current_multishot_multiplier, tier))
+			)
+
 		UpgradeData.Stat.BULLET_SPEED:
 			current_bullet_speed = upgrade.apply_to(current_bullet_speed, tier)
+
 		UpgradeData.Stat.SPREAD:
-			current_bullet_spread = maxf(0.0, upgrade.apply_to(current_bullet_spread, tier))
+			current_bullet_spread = maxf(
+				0.0,
+				upgrade.apply_to(current_bullet_spread, tier)
+			)
+
 		UpgradeData.Stat.PIERCING:
-			current_max_piercing_count = maxi(0, roundi(upgrade.apply_to(current_max_piercing_count, tier)))
+			current_max_piercing_count = maxi(
+				0,
+				roundi(upgrade.apply_to(current_max_piercing_count, tier))
+			)
+
 		UpgradeData.Stat.FIRE_CHANCE:
 			_fire_picks += 1
-			current_fire_chance = clampf(upgrade.apply_to(current_fire_chance, tier), 0.0, 100.0)
+			current_fire_chance = clampf(
+				upgrade.apply_to(current_fire_chance, tier),
+				0.0,
+				100.0
+			)
+
 			if _fire_picks >= 2:
 				var ratio_bonus: float = float(upgrade.fire_repeat_ratio_bonus)
 				var tick_mult: float = float(upgrade.fire_repeat_tick_mult)
 				var min_tick: float = maxf(0.05, float(upgrade.fire_min_tick_interval))
+
 				current_burn_ratio += ratio_bonus
-				current_burn_tick_interval = maxf(min_tick, current_burn_tick_interval * tick_mult)
+				current_burn_tick_interval = maxf(
+					min_tick,
+					current_burn_tick_interval * tick_mult
+				)
+
 		UpgradeData.Stat.ICE_CHANCE:
 			_ice_picks += 1
-			current_ice_chance = clampf(upgrade.apply_to(current_ice_chance, tier), 0.0, 100.0)
+			current_ice_chance = clampf(
+				upgrade.apply_to(current_ice_chance, tier),
+				0.0,
+				100.0
+			)
+
 			if _ice_picks >= 2:
-				current_slow_amount = clampf(current_slow_amount + float(upgrade.ice_repeat_slow_bonus), 0.0, float(upgrade.ice_max_slow))
+				current_slow_amount = clampf(
+					current_slow_amount + float(upgrade.ice_repeat_slow_bonus),
+					0.0,
+					float(upgrade.ice_max_slow)
+				)
+
 		UpgradeData.Stat.LIGHTNING_CHANCE:
 			_lightning_picks += 1
-			current_lightning_chance = clampf(upgrade.apply_to(current_lightning_chance, tier), 0.0, 100.0)
+			current_lightning_chance = clampf(
+				upgrade.apply_to(current_lightning_chance, tier),
+				0.0,
+				100.0
+			)
+
 			if _lightning_picks >= 2:
-				current_chain_count = maxi(0, current_chain_count + maxi(1, int(upgrade.lightning_repeat_hops)))
+				current_chain_count = maxi(
+					0,
+					current_chain_count + maxi(1, int(upgrade.lightning_repeat_hops))
+				)
