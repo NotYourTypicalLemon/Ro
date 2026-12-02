@@ -10,6 +10,10 @@
 script = ExtResource("1_jbmss")
 attack_range = 150.0
 enemy_name = "Range Skeleton"
+enemy_max_health = 600
+attack_dmg = 1200
+xp_reward = 100.0
+spawn_cost = 10.0
 enemy_scene = ExtResource("1_4teeb")
 animated_sprite_frame = ExtResource("1_eduww")
 is_ranged = true

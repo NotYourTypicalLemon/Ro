@@ -57,7 +57,6 @@ signal leveled_up(levels_gained: int)
 
 
 func _ready() -> void:
-	_setup_weapon_slots()
 	current_xp_cap = base_xp_cap
 	xp_to_next_level = current_xp_cap
 

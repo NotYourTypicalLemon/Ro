@@ -8,11 +8,11 @@
 script = ExtResource("1_fynhu")
 enemy_name = "Orc"
 speed = 40.0
-enemy_max_health = 200
-attack_dmg = 20
-xp_reward = 5.0
+enemy_max_health = 1000
+attack_dmg = 800
+xp_reward = 100.0
 spawn_weight = 10.0
-spawn_cost = 20.0
+spawn_cost = 3.0
 enemy_scene = ExtResource("2_u6hwj")
 animated_sprite_frame = ExtResource("1_xabx8")
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

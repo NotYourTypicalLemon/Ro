@@ -7,8 +7,9 @@
 [resource]
 script = ExtResource("1_gisho")
 speed = 70.0
-enemy_max_health = 100
-xp_reward = 5.0
+enemy_max_health = 700
+attack_dmg = 800
+xp_reward = 100.0
 hit_frame = 3
 enemy_scene = ExtResource("2_es5t8")
 animated_sprite_frame = ExtResource("1_vi3bt")

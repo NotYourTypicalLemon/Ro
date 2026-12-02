@@ -9,9 +9,10 @@
 [ext_resource type="Resource" uid="uid://c1inxhkbvwn0y" path="res://resources/Weapons/Sniper_rifle.tres" id="5_dhpj7"]
 [ext_resource type="Texture2D" uid="uid://2ugdokdowj1b" path="res://assets/fantasy_ [version 2.0]/forest_/forest_.png" id="6_ryrav"]
 [ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="7_vef74"]
+[ext_resource type="Resource" uid="uid://dcf8msdyxvj0f" path="res://resources/Enemies/range_skeleton.tres" id="8_bnpwn"]
 [ext_resource type="Resource" uid="uid://dt0rionbt2e4e" path="res://resources/Enemies/orc.tres" id="8_hve3p"]
 [ext_resource type="PackedScene" uid="uid://cpycn5on48coh" path="res://spawn_manager.tscn" id="8_vef74"]
-[ext_resource type="Resource" uid="uid://ege1ol1n2o37" path="res://resources/Enemies/bat.tres" id="9_36jdj"]
+[ext_resource type="Resource" uid="uid://boqvqhr0xpmto" path="res://resources/Enemies/soldier.tres" id="9_hve3p"]
 [ext_resource type="PackedScene" path="res://upgrade_screen.tscn" id="10_iotsf"]
 [ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="11_lc2xo"]
 [ext_resource type="Resource" uid="uid://bxtoivrqphof" path="res://resources/Upgrades/Crit_chance.tres" id="12_e36ub"]
@@ -201,6 +202,7 @@ sources/0 = SubResource("TileSetAtlasSource_eow3j")
 [node name="player" parent="." unique_id=750423580 instance=ExtResource("1_80nbo")]
 additional_weapon_data = Array[ExtResource("2_xfvwf")]([ExtResource("5_dhpj7"), ExtResource("4_dhpj7")])
 gun_hold_distance = 10.0
+player_max_health = 1000
 acceleration_speed = 600.0
 iframe_duration = 0.001
 xp_growth_multiplier = 1.2
@@ -228,7 +230,7 @@ tile_map_data = PackedByteArray("AADm//L/AAAKAAEAAADm//P/AAAKAAEAAADm//T/AAALAAE
 tile_set = SubResource("TileSet_sn8xv")
 
 [node name="Spawn_manager" parent="." unique_id=1333634979 instance=ExtResource("8_vef74")]
-enemy_pool = Array[ExtResource("7_vef74")]([ExtResource("9_36jdj")])
+enemy_pool = Array[ExtResource("7_vef74")]([ExtResource("8_hve3p"), ExtResource("8_bnpwn"), ExtResource("9_hve3p")])
 base_wave_budget = 30.0
 spawn_interval = 0.2
 exponential_value = 2.0

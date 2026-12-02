@@ -102,6 +102,10 @@ func shoot() -> void:
 		)
 		time_between_shot.start()
 
+func apply_scaled_bonus(current_stat: float, upgrade: UpgradeData, tier: int, scaling: float) -> float:
+	var upgraded_stat: float = upgrade.apply_to(current_stat, tier)
+	var upgrade_bonus: float = upgraded_stat - current_stat
+	return current_stat + (upgrade_bonus * scaling)
 
 static func roll_tier(chance_percent: float, max_tier: int = -1) -> int:
 	var tier := int(chance_percent / 100.0)
@@ -184,56 +188,104 @@ func _get_upgrade_effects() -> UpgradeEffects:
 func apply_upgrade(upgrade: UpgradeData, tier: int = 0) -> void:
 	match upgrade.stat:
 		UpgradeData.Stat.DAMAGE:
-			current_damage = maxi(1, roundi(upgrade.apply_to(current_damage, tier)))
+			current_damage = maxi(
+				1,
+				roundi(apply_scaled_bonus(
+					current_damage,
+					upgrade,
+					tier,
+					weapon_data.damage_scaling
+				))
+			)
 
 		UpgradeData.Stat.FIRE_RATE:
 			current_fire_rate = maxf(
 				MIN_FIRE_INTERVAL,
-				upgrade.apply_to(current_fire_rate, tier)
+				apply_scaled_bonus(
+					current_fire_rate,
+					upgrade,
+					tier,
+					weapon_data.fire_rate_scaling
+				)
 			)
 			time_between_shot.wait_time = current_fire_rate
 
 		UpgradeData.Stat.CRIT_CHANCE:
 			current_crit_chance = clampf(
-				upgrade.apply_to(current_crit_chance, tier),
+				apply_scaled_bonus(
+					current_crit_chance,
+					upgrade,
+					tier,
+					weapon_data.crit_chance_scaling
+				),
 				0.0,
 				MAX_CRIT_TIER * 100.0
 			)
 
 		UpgradeData.Stat.CRIT_MULTIPLIER:
-			current_crit_multiplier = upgrade.apply_to(current_crit_multiplier, tier)
+			current_crit_multiplier = apply_scaled_bonus(
+				current_crit_multiplier,
+				upgrade,
+				tier,
+				weapon_data.crit_damage_scaling
+			)
 
 		UpgradeData.Stat.MULTISHOT_CHANCE:
 			current_multishot_chance = maxf(
 				0.0,
-				upgrade.apply_to(current_multishot_chance, tier)
+				apply_scaled_bonus(
+					current_multishot_chance,
+					upgrade,
+					tier,
+					weapon_data.multi_shot_chance_scaling
+				)
 			)
 
 		UpgradeData.Stat.MULTISHOT_COUNT:
 			current_multishot_multiplier = maxi(
 				1,
-				roundi(upgrade.apply_to(current_multishot_multiplier, tier))
+				roundi(apply_scaled_bonus(
+					current_multishot_multiplier,
+					upgrade,
+					tier,
+					weapon_data.multi_shot_bullet_number_scaling
+				))
 			)
 
 		UpgradeData.Stat.BULLET_SPEED:
-			current_bullet_speed = upgrade.apply_to(current_bullet_speed, tier)
+			current_bullet_speed = apply_scaled_bonus(
+				current_bullet_speed,
+				upgrade,
+				tier,
+				weapon_data.fire_rate_scaling
+			)
 
 		UpgradeData.Stat.SPREAD:
 			current_bullet_spread = maxf(
 				0.0,
-				upgrade.apply_to(current_bullet_spread, tier)
+				apply_scaled_bonus(
+					current_bullet_spread,
+					upgrade,
+					tier,
+					1.0
+				)
 			)
 
 		UpgradeData.Stat.PIERCING:
 			current_max_piercing_count = maxi(
 				0,
-				roundi(upgrade.apply_to(current_max_piercing_count, tier))
+				roundi(apply_scaled_bonus(
+					current_max_piercing_count,
+					upgrade,
+					tier,
+					1.0
+				))
 			)
 
 		UpgradeData.Stat.FIRE_CHANCE:
 			_fire_picks += 1
 			current_fire_chance = clampf(
-				upgrade.apply_to(current_fire_chance, tier),
+				apply_scaled_bonus(current_fire_chance, upgrade, tier, 1.0),
 				0.0,
 				100.0
 			)
@@ -252,7 +304,7 @@ func apply_upgrade(upgrade: UpgradeData, tier: int = 0) -> void:
 		UpgradeData.Stat.ICE_CHANCE:
 			_ice_picks += 1
 			current_ice_chance = clampf(
-				upgrade.apply_to(current_ice_chance, tier),
+				apply_scaled_bonus(current_ice_chance, upgrade, tier, 1.0),
 				0.0,
 				100.0
 			)
@@ -267,7 +319,7 @@ func apply_upgrade(upgrade: UpgradeData, tier: int = 0) -> void:
 		UpgradeData.Stat.LIGHTNING_CHANCE:
 			_lightning_picks += 1
 			current_lightning_chance = clampf(
-				upgrade.apply_to(current_lightning_chance, tier),
+				apply_scaled_bonus(current_lightning_chance, upgrade, tier, 1.0),
 				0.0,
 				100.0
 			)
