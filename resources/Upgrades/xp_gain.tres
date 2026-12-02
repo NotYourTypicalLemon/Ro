@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://c42c1efimlhoc"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_17kiy"]
+
+[resource]
+script = ExtResource("1_17kiy")
+description = "+{v}% xp gain"
+target = 1
+stat = 16
+mode = 1
+tier_values = Array[float]([1.2, 1.4, 1.8, 2.0])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

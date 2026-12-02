@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ceg7ten1o60fk"]
+
+[ext_resource type="Texture2D" uid="uid://c2taps70ry6e3" path="res://assets/GunsPack/Bullets/PistolAmmoSmall.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://e5mc6232djyk" path="res://scripts/bullet.gd" id="1_v8qja"]
+[ext_resource type="Script" uid="uid://dv0fn5pojgao2" path="res://bullet_trail.gd" id="3_t4vbm"]
+
+[sub_resource type="Gradient" id="Gradient_2b2rl"]
+offsets = PackedFloat32Array(0.18579236, 1)
+colors = PackedColorArray(0, 0, 0, 0, 12.456072, 10.323536, 0.0003942871, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sn8xv"]
+radius = 4.1231055
+
+[node name="bullet" type="Area2D" unique_id=433159094]
+script = ExtResource("1_v8qja")
+speed = 300.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=863246100]
+texture = ExtResource("1_v7oki")
+
+[node name="Line2D" type="Line2D" parent="Sprite2D" unique_id=2091554334]
+top_level = true
+z_index = -2
+width = 2.0
+gradient = SubResource("Gradient_2b2rl")
+joint_mode = 2
+script = ExtResource("3_t4vbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689882476]
+shape = SubResource("CircleShape2D_sn8xv")
+
+[node name="bullet_life_time" type="Timer" parent="." unique_id=1769119503]
+wait_time = 20.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="bullet_life_time" to="." method="_on_bullet_life_time_timeout"]

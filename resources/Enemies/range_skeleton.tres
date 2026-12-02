@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dcf8msdyxvj0f"]
+
+[ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="1_4teeb"]
+[ext_resource type="SpriteFrames" uid="uid://cehem5hlmvxco" path="res://resources/Enemies/anim/anim_archer_skeleton.tres" id="1_eduww"]
+[ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="1_jbmss"]
+[ext_resource type="PackedScene" path="res://enemy_projectile.tscn" id="2_eduww"]
+[ext_resource type="Texture2D" uid="uid://dd6trfbvxw2ck" path="res://assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Arrow(Projectile)/Arrow01(32x32).png" id="3_wnubr"]
+
+[resource]
+script = ExtResource("1_jbmss")
+attack_range = 150.0
+enemy_name = "Range Skeleton"
+enemy_scene = ExtResource("1_4teeb")
+animated_sprite_frame = ExtResource("1_eduww")
+is_ranged = true
+projectile_scene = ExtResource("2_eduww")
+projectile_texture = ExtResource("3_wnubr")
+projectile_speed = 400.0
+metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dt0rionbt2e4e"]
+
+[ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="1_fynhu"]
+[ext_resource type="SpriteFrames" uid="uid://wu46m4bkw607" path="res://resources/Enemies/anim/anim_orc.tres" id="1_xabx8"]
+[ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="2_u6hwj"]
+
+[resource]
+script = ExtResource("1_fynhu")
+enemy_name = "Orc"
+speed = 40.0
+enemy_max_health = 200
+attack_dmg = 20
+xp_reward = 5.0
+spawn_weight = 10.0
+spawn_cost = 20.0
+enemy_scene = ExtResource("2_u6hwj")
+animated_sprite_frame = ExtResource("1_xabx8")
+metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

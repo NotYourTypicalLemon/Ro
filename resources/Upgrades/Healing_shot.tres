@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://duf22qtioe2ha"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_rpgo4"]
+
+[resource]
+script = ExtResource("1_rpgo4")
+description = "Heal for {v}x damage dealt"
+first_tier = 2
+tier_values = Array[float]([0.02])
+special_effect = 1
+trigger_count = 1
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

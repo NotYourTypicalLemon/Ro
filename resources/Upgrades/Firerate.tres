@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://b065qf6k74x8n"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_exgwb"]
+
+[resource]
+script = ExtResource("1_exgwb")
+title = "H&K Mechanics"
+description = "+{v}% firerate"
+stat = 1
+mode = 1
+tier_values = Array[float]([0.8, 0.7, 0.5, 0.3])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

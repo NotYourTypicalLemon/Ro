@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cpycn5on48coh"]
+
+[ext_resource type="Script" uid="uid://dsthbullg80dl" path="res://scripts/spawn_manager.gd" id="1_svyko"]
+
+[node name="Spawn_manager" type="Node2D" unique_id=1333634979]
+script = ExtResource("1_svyko")
+
+[node name="Spawn_timer" type="Timer" parent="." unique_id=1264115005]
+
+[node name="Intermission_Timer" type="Timer" parent="." unique_id=1113229579]
+one_shot = true
+
+[connection signal="timeout" from="Spawn_timer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Intermission_Timer" to="." method="_on_intermission_timer_timeout"]

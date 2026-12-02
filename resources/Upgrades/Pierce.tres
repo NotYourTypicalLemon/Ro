@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://b7fher7v303wf"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_xbbgt"]
+
+[resource]
+script = ExtResource("1_xbbgt")
+title = "Piercing"
+description = "Bullet can pierce +{v} more enemy"
+stat = 8
+first_tier = 2
+tier_values = Array[float]([1.0, 2.0])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

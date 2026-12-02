@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://c882v7xexqci"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_n31fw"]
+
+[resource]
+script = ExtResource("1_n31fw")
+description = "+{v}% move speed"
+target = 1
+stat = 14
+mode = 1
+tier_values = Array[float]([1.1, 1.15, 1.2, 1.3])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

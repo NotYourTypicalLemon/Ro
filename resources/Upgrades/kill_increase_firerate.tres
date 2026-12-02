@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://d1aieyxd8sllw"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_j2ys1"]
+
+[resource]
+script = ExtResource("1_j2ys1")
+description = "Killing an enemy reduces shot delay for {t}s"
+mode = 1
+first_tier = 2
+tier_values = Array[float]([0.5])
+special_effect = 2
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

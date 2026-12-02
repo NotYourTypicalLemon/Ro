@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bxtoivrqphof"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_0gpji"]
+
+[resource]
+script = ExtResource("1_0gpji")
+title = "Weakpoint"
+description = "+{v}% more likely to get a critical hit"
+stat = 2
+tier_values = Array[float]([5.0, 10.0, 15.0, 30.0])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

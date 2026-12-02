@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://o4t4v1r6613g"]
+
+[ext_resource type="Script" uid="uid://cu8urvr1j540r" path="res://scripts/Upgrade_data.gd" id="1_klf01"]
+
+[resource]
+script = ExtResource("1_klf01")
+title = "Split Chamber"
+description = "+{v}% chance to get multishot"
+stat = 4
+first_tier = 1
+tier_values = Array[float]([5.0, 10.0, 20.0])
+metadata/_custom_type_script = "uid://cu8urvr1j540r"

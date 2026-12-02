@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bwogx34520lb3"]
+
+[ext_resource type="PackedScene" uid="uid://fwi0guhm7wk" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bqu7rcqy5trtq" path="res://gun.tscn" id="2_e2o6t"]
+[ext_resource type="Resource" uid="uid://de0ggmr2tcuvv" path="res://resources/Pistol.tres" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="3_feb5d"]
+[ext_resource type="Resource" uid="uid://rtyj8678sliu" path="res://resources/Thief.tres" id="5_7jktm"]
+
+[node name="game" type="Node2D" unique_id=947835598]
+
+[node name="player" parent="." unique_id=750423580 instance=ExtResource("1_80nbo")]
+gun_hold_distance = 10.0
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1320965223]
+scale = Vector2(3.3333333, 3.3333333)
+zoom = Vector2(1.5, 1.5)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[node name="gun" parent="player" unique_id=1949073944 instance=ExtResource("2_e2o6t")]
+position = Vector2(18, 3)
+weapon_data = ExtResource("3_fc0e3")
+
+[node name="gun_pivot" type="Marker2D" parent="player" unique_id=1140426435]
+position = Vector2(0, 5)
+
+[node name="enemy" parent="." unique_id=1150907368 instance=ExtResource("3_feb5d")]
+position = Vector2(288, -9)
+enemy_data = ExtResource("5_7jktm")

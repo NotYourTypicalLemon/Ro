@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bqu7rcqy5trtq"]
+
+[ext_resource type="Texture2D" uid="uid://cn5yjjjdt1ipo" path="res://assets/GunsPack/Guns/AK47.png" id="1_dk5gl"]
+[ext_resource type="Script" uid="uid://gbv2pajab5mp" path="res://scripts/gun.gd" id="2_dk5gl"]
+
+[node name="gun" type="Sprite2D" unique_id=1949073944]
+texture = ExtResource("1_dk5gl")
+offset = Vector2(2, 2)
+script = ExtResource("2_dk5gl")
+
+[node name="gun_point_pos" type="Marker2D" parent="." unique_id=1814350131]
+position = Vector2(24, 0)
+scale = Vector2(0.5, 0.5)
+
+[node name="reload_time" type="Timer" parent="." unique_id=1340734247]
+one_shot = true
+
+[node name="time_between_shot" type="Timer" parent="." unique_id=743265784]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="reload_time" to="." method="_on_reload_time_timeout"]
+[connection signal="timeout" from="time_between_shot" to="." method="_on_time_between_shot_timeout"]
