@@ -10,4 +10,6 @@ enemy_name = "Bat"
 enemy_scene = ExtResource("2_t4tvd")
 animated_sprite_frame = ExtResource("1_u5mx7")
 is_dasher = true
+dash_windup = 1.0
+dash_aim_lock_time = 0.001
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"
