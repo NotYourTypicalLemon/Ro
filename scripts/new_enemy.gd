@@ -15,6 +15,7 @@ var has_died: bool = false
 var current_hit_frame: int
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var effect: AnimatedSprite2D = $effect
 
 const XP_COIN = preload("res://xp_coin.tscn")
 
@@ -144,7 +145,9 @@ func enemy_chase() -> void:
 		attack_interval.stop()
 		animated_sprite_2d.play("running")
 	else:
+		effect.play("warning")
 		current_enemy_state = EnemyState.ATTACK
+
 
 
 func enemy_attack() -> void:

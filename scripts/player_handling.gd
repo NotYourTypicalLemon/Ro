@@ -14,6 +14,7 @@ extends CharacterBody2D
 var weapon_slots: Array[Gun] = []
 var current_weapon_slot: int = 1
 
+
 @export_group("Player's Stats")
 @export var gun_hold_distance: float
 @export var player_max_health: int = 100
@@ -201,7 +202,6 @@ func gun_handling() -> void:
 func take_damage(amount: int) -> void:
 	if is_invicible:
 		return
-
 	player_collision.set_deferred("disabled", true)
 	camera_2d.apply_shake(camera_shake_amount)
 

@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://ch4aui2tmvond" path="res://resources/Upgrades/Player_health.tres" id="13_7sc4i"]
 [ext_resource type="Resource" uid="uid://bkcyxnc76oukk" path="res://resources/Upgrades/Crit_dmg.tres" id="13_hb5m1"]
 [ext_resource type="Resource" uid="uid://c882v7xexqci" path="res://resources/Upgrades/Player_speed.tres" id="14_80cx4"]
+[ext_resource type="Resource" uid="uid://ege1ol1n2o37" path="res://resources/Enemies/bat.tres" id="14_082n1"]
 [ext_resource type="Resource" uid="uid://c0hpss87ayd0x" path="res://resources/Upgrades/Damage.tres" id="14_x5p1p"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="15_7sc4i"]
 [ext_resource type="Resource" uid="uid://cx2qani1egv6k" path="res://resources/Upgrades/Fire.tres" id="15_qhcbd"]
@@ -230,7 +231,7 @@ tile_map_data = PackedByteArray("AADm//L/AAAKAAEAAADm//P/AAAKAAEAAADm//T/AAALAAE
 tile_set = SubResource("TileSet_sn8xv")
 
 [node name="Spawn_manager" parent="." unique_id=1333634979 instance=ExtResource("8_vef74")]
-enemy_pool = Array[ExtResource("7_vef74")]([ExtResource("8_hve3p"), ExtResource("8_bnpwn"), ExtResource("9_hve3p")])
+enemy_pool = Array[ExtResource("7_vef74")]([ExtResource("8_hve3p"), ExtResource("8_bnpwn"), ExtResource("9_hve3p"), ExtResource("14_082n1")])
 base_wave_budget = 30.0
 spawn_interval = 0.2
 exponential_value = 2.0
