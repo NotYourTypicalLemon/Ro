@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b5pgfbj7rsm15" path="res://assets/Super Pixel Effects Gigapack (Free Version)/spritesheet/Magic Bursts/round_sparkle_burst_001/round_sparkle_burst_001_small_blue/spritesheet.png" id="3_i3pqv"]
 [ext_resource type="Script" uid="uid://wf5cu2y3sdbl" path="res://scripts/upgrades_effect.gd" id="4_hqtel"]
 [ext_resource type="PackedScene" uid="uid://bqu7rcqy5trtq" path="res://gun.tscn" id="5_sweqy"]
+[ext_resource type="Script" uid="uid://bql2wxn37y4oi" path="res://scripts/gun_manager.gd" id="7_nvl01"]
 [ext_resource type="Texture2D" uid="uid://cipyam5jc6fmb" path="res://assets/free-guns-pixel-art/SMG-1.png" id="8_dw050"]
 [ext_resource type="Script" uid="uid://dfd3563xsb5h0" path="res://scripts/camera_2d.gd" id="9_b26j0"]
 [ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="9_n7ghd"]
@@ -358,6 +359,7 @@ shape = SubResource("CircleShape2D_62wh0")
 script = ExtResource("4_hqtel")
 
 [node name="gun_manager" type="Node2D" parent="." unique_id=2059727502]
+script = ExtResource("7_nvl01")
 
 [node name="gun" parent="gun_manager" unique_id=1949073944 instance=ExtResource("5_sweqy")]
 z_index = 2

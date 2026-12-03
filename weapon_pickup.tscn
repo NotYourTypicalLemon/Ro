@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bgx54swbae4j3"]
+
+[ext_resource type="Script" uid="uid://b17saqocfc5jb" path="res://scripts/weapon_pickup.gd" id="1_wxgof"]
+[ext_resource type="Texture2D" uid="uid://cpxue4e5iuloc" path="res://assets/free-guns-pixel-art/SMG-2.png" id="2_thgvg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sn8xv"]
+radius = 68.007355
+
+[node name="Weapon_pickup" type="Area2D" unique_id=795274574]
+script = ExtResource("1_wxgof")
+
+[node name="gun" type="Sprite2D" parent="." unique_id=1136581860]
+texture = ExtResource("2_thgvg")
+
+[node name="pickup_prompt" type="Label" parent="." unique_id=877148836]
+visible = false
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 22.0
+offset_bottom = -16.0
+text = "E"
+horizontal_alignment = 1
+
+[node name="despawn_timer" type="Timer" parent="." unique_id=515054708]
+wait_time = 20.0
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=881414256]
+shape = SubResource("CircleShape2D_sn8xv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var moving_speed: float = 130
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var gun_pivot: Marker2D = $gun_pivot
-@onready var gun: Gun = $gun_manager/gun
+#@onready var gun_pivot: Marker2D = $gun_pivot
+#@onready var gun: Gun = $gun_manager/gun
 
 
 @export_group("Weapon Slots")
@@ -112,11 +112,9 @@ func _physics_process(delta: float) -> void:
 	if has_died:
 		return
 
-	gun_handling()
 	get_input(delta)
 	move_and_slide()
 	animation_handling()
-
 
 #func _unhandled_input(event: InputEvent) -> void:
 	#if has_died:
@@ -182,21 +180,21 @@ func get_input(delta: float) -> void:
 	)
 
 
-func gun_handling() -> void:
-	var mouse_direction := gun_pivot.global_position.direction_to(
-		get_global_mouse_position()
-	)
-
-	gun.global_position = gun_pivot.global_position + mouse_direction * gun_hold_distance
-
-	if mouse_direction.x > 0:
-		gun.flip_v = false
-		animated_sprite_2d.flip_h = false
-	else:
-		gun.flip_v = true
-		animated_sprite_2d.flip_h = true
-
-	gun.look_at(get_global_mouse_position())
+#func gun_handling() -> void:
+	#var mouse_direction := gun_pivot.global_position.direction_to(
+		#get_global_mouse_position()
+	#)
+#
+	#gun.global_position = gun_pivot.global_position + mouse_direction * gun_hold_distance
+#
+	#if mouse_direction.x > 0:
+		#gun.flip_v = false
+		#animated_sprite_2d.flip_h = false
+	#else:
+		#gun.flip_v = true
+		#animated_sprite_2d.flip_h = true
+#
+	#gun.look_at(get_global_mouse_position())
 
 
 func take_damage(amount: int) -> void:

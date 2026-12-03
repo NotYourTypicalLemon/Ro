@@ -112,17 +112,13 @@ func _on_card_picked(upgrade: UpgradeData, tier: int) -> void:
 				player.apply_upgrade(upgrade, tier)
 
 		else:
-			# Apply the upgrade to EVERY weapon.
-			var weapons: Array = player.get("weapon_slots")
+			# Weapon upgrades are handled by GunManager.
+			var gun_manager := player.get_node_or_null("gun_manager") as GunManager
 
-			if weapons.is_empty():
-				# Fallback if weapon slots haven't been initialized.
-				if player.get("gun") != null:
-					player.gun.apply_upgrade(upgrade, tier)
+			if gun_manager != null:
+				gun_manager.apply_weapon_upgrade_to_all(upgrade, tier)
 			else:
-				for weapon in weapons:
-					if is_instance_valid(weapon):
-						weapon.apply_upgrade(upgrade, tier)
+				push_warning("UpgradeScreen: GunManager not found!")
 
 	print("Picked upgrade: ", upgrade.title, " (", UpgradeData.RARITY_NAMES[tier], ")")
 
