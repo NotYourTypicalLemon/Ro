@@ -5,7 +5,7 @@ extends Sprite2D
 @export var weapon_data: WeaponData
 @onready var gun_point_pos: Marker2D = $gun_point_pos
 @onready var time_between_shot: Timer = $time_between_shot
-@onready var camera_2d: Camera2D = $"../Camera2D"
+@onready var camera_2d: Camera2D = $"../../Camera2D"
 
 const bullet_scene = preload("res://bullet.tscn")
 const MIN_FIRE_INTERVAL: float = 0.05

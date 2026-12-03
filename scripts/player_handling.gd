@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var moving_speed: float = 130
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var gun: Gun = $gun
 @onready var gun_pivot: Marker2D = $gun_pivot
+@onready var gun: Gun = $gun_manager/gun
 
 
 @export_group("Weapon Slots")
@@ -67,7 +67,7 @@ func _ready() -> void:
 	current_pickup_radius = base_pickup_radius
 	current_xp_multiplier = base_xp_multiplier
 
-	_setup_weapon_slots()
+	#_setup_weapon_slots()
 
 	pickup_area = get_node_or_null("PickupArea") as Area2D
 
@@ -80,32 +80,32 @@ func _ready() -> void:
 	_sync_pickup_radius()
 
 
-# Create the four weapon slots.
-func _setup_weapon_slots() -> void:
-	weapon_slots.clear()
-
-	# Slot 1: existing gun.
-	weapon_slots.append(gun)
-
-	# Create the remaining three guns.
-	for i in range(3):
-		var new_gun := gun.duplicate() as Gun
-		var data: WeaponData
-
-		if i < additional_weapon_data.size() and additional_weapon_data[i] != null:
-			data = additional_weapon_data[i]
-		else:
-			data = gun.weapon_data.duplicate(true) as WeaponData
-
-		new_gun.weapon_data = data
-		new_gun.name = "gun_slot_%d" % (i + 2)
-
-		add_child(new_gun)
-		weapon_slots.append(new_gun)
-
-		new_gun.set_weapon_active(false)
-
-	print("Initialized ", weapon_slots.size(), " weapon slots.")
+## Create the four weapon slots.
+#func _setup_weapon_slots() -> void:
+	#weapon_slots.clear()
+#
+	## Slot 1: existing gun.
+	#weapon_slots.append(gun)
+#
+	## Create the remaining three guns.
+	#for i in range(3):
+		#var new_gun := gun.duplicate() as Gun
+		#var data: WeaponData
+#
+		#if i < additional_weapon_data.size() and additional_weapon_data[i] != null:
+			#data = additional_weapon_data[i]
+		#else:
+			#data = gun.weapon_data.duplicate(true) as WeaponData
+#
+		#new_gun.weapon_data = data
+		#new_gun.name = "gun_slot_%d" % (i + 2)
+#
+		#add_child(new_gun)
+		#weapon_slots.append(new_gun)
+#
+		#new_gun.set_weapon_active(false)
+#
+	#print("Initialized ", weapon_slots.size(), " weapon slots.")
 
 
 func _physics_process(delta: float) -> void:
@@ -118,50 +118,50 @@ func _physics_process(delta: float) -> void:
 	animation_handling()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if has_died:
-		return
+#func _unhandled_input(event: InputEvent) -> void:
+	#if has_died:
+		#return
+#
+	## Number keys 1-4.
+	#if event is InputEventKey and event.pressed and not event.echo:
+		#var key_event := event as InputEventKey
+#
+		#if key_event.keycode >= KEY_1 and key_event.keycode <= KEY_4:
+			#var slot_index: int = key_event.keycode - KEY_1
+			#switch_weapon(slot_index)
+			#get_viewport().set_input_as_handled()
+			#return
+#
+	## Mouse wheel weapon switching.
+	#if event is InputEventMouseButton and event.pressed:
+		#var mouse_event := event as InputEventMouseButton
+#
+		#if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			#switch_weapon((current_weapon_slot + 1) % weapon_slots.size())
+			#get_viewport().set_input_as_handled()
+#
+		#elif mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			#switch_weapon(
+				#(current_weapon_slot - 1 + weapon_slots.size()) % weapon_slots.size()
+			#)
+			#get_viewport().set_input_as_handled()
 
-	# Number keys 1-4.
-	if event is InputEventKey and event.pressed and not event.echo:
-		var key_event := event as InputEventKey
 
-		if key_event.keycode >= KEY_1 and key_event.keycode <= KEY_4:
-			var slot_index: int = key_event.keycode - KEY_1
-			switch_weapon(slot_index)
-			get_viewport().set_input_as_handled()
-			return
-
-	# Mouse wheel weapon switching.
-	if event is InputEventMouseButton and event.pressed:
-		var mouse_event := event as InputEventMouseButton
-
-		if mouse_event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			switch_weapon((current_weapon_slot + 1) % weapon_slots.size())
-			get_viewport().set_input_as_handled()
-
-		elif mouse_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			switch_weapon(
-				(current_weapon_slot - 1 + weapon_slots.size()) % weapon_slots.size()
-			)
-			get_viewport().set_input_as_handled()
-
-
-func switch_weapon(slot_index: int) -> void:
-	if slot_index < 1 or slot_index > weapon_slots.size():
-		return
-
-	if slot_index == current_weapon_slot:
-		return
-
-	weapon_slots[current_weapon_slot - 1].set_weapon_active(false)
-
-	current_weapon_slot = slot_index
-	gun = weapon_slots[current_weapon_slot - 1]
-
-	gun.set_weapon_active(true)
-
-	print("Switched to: ", gun.weapon_data.weapon_name)
+#func switch_weapon(slot_index: int) -> void:
+	#if slot_index < 1 or slot_index > weapon_slots.size():
+		#return
+#
+	#if slot_index == current_weapon_slot:
+		#return
+#
+	#weapon_slots[current_weapon_slot - 1].set_weapon_active(false)
+#
+	#current_weapon_slot = slot_index
+	#gun = weapon_slots[current_weapon_slot - 1]
+#
+	#gun.set_weapon_active(true)
+#
+	#print("Switched to: ", gun.weapon_data.weapon_name)
 
 
 func animation_handling() -> void:
