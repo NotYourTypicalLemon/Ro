@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="1_55h5b"]
 [ext_resource type="SpriteFrames" uid="uid://bqsri7nekwcey" path="res://resources/Enemies/anim/anim_bat.tres" id="1_u5mx7"]
 [ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="2_t4tvd"]
+[ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="3_t4tvd"]
 
 [resource]
 script = ExtResource("1_55h5b")

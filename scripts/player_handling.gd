@@ -196,6 +196,23 @@ func get_input(delta: float) -> void:
 #
 	#gun.look_at(get_global_mouse_position())
 
+func heal(amount: int) -> int:
+	if has_died or amount <= 0:
+		return 0
+
+	var old_health := player_current_health
+
+	player_current_health = mini(
+		player_max_health,
+		player_current_health + amount
+	)
+
+	var healed_amount := player_current_health - old_health
+
+	if healed_amount > 0:
+		update_health.emit(player_current_health, player_max_health)
+
+	return healed_amount
 
 func take_damage(amount: int) -> void:
 	if is_invicible:

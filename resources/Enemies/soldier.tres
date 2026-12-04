@@ -4,8 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://b58sbkt8ab8oq" path="res://resources/Enemies/anim/anim_soldier.tres" id="1_vi3bt"]
 [ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="2_es5t8"]
 [ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="3_aewdo"]
-[ext_resource type="Resource" uid="uid://dpn7fffk0wid8" path="res://resources/loot_drop/loot_test.tres" id="4_7f36x"]
-[ext_resource type="Resource" uid="uid://1n1d0awtlyt8" path="res://resources/loot_drop/AK47.tres" id="5_7f36x"]
+[ext_resource type="Resource" uid="uid://c7c8mt0ankbkm" path="res://resources/loot_drop/health_pickup.tres" id="4_aewdo"]
 
 [resource]
 script = ExtResource("1_gisho")
@@ -16,5 +15,5 @@ xp_reward = 100.0
 hit_frame = 3
 enemy_scene = ExtResource("2_es5t8")
 animated_sprite_frame = ExtResource("1_vi3bt")
-loot_pool = Array[ExtResource("3_aewdo")]([ExtResource("4_7f36x"), ExtResource("5_7f36x")])
+loot_pool = Array[ExtResource("3_aewdo")]([ExtResource("4_aewdo")])
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"
