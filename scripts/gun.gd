@@ -95,16 +95,38 @@ func _on_time_between_shot_timeout() -> void:
 
 func shoot() -> void:
 	# Flamethrower attack
+	flame_stream.fire_chance = current_fire_chance
+	flame_stream.burn_ratio = current_burn_ratio
+	flame_stream.burn_tick_interval = current_burn_tick_interval
+
+	flame_stream.ice_chance = current_ice_chance
+	flame_stream.slow_amount = current_slow_amount
+
+	flame_stream.lightning_chance = current_lightning_chance
+	flame_stream.chain_count = current_chain_count
+	flame_stream.chain_damage_ratio = current_chain_damage_ratio
 	if weapon_data.attack_mode == WeaponData.AttackMode.FLAMETHROWER:
 		if flame_stream == null:
 			return
 
 		var should_fire := Input.is_action_pressed("shoot")
 
-		# Update damage so weapon damage upgrades apply.
+		# Sync upgraded weapon stats.
 		flame_stream.damage = current_damage
+		flame_stream.crit_chance = current_crit_chance
+		flame_stream.crit_multiplier = current_crit_multiplier
 
-		# Shake the camera only when the flame first activates.
+		# Fire rate controls how frequently the stream deals damage.
+		var rate_ratio := current_fire_rate / maxf(
+			weapon_data.fire_rate,
+			MIN_FIRE_INTERVAL
+		)
+
+		flame_stream.damage_interval = maxf(
+			0.02,
+			weapon_data.flame_damage_interval * rate_ratio
+		)
+
 		if should_fire and not flame_stream.is_active:
 			camera_2d.apply_shake(weapon_data.screen_shake_amount)
 

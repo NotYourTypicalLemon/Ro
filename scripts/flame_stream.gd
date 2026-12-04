@@ -20,6 +20,10 @@ class FlameParticle:
 	var spike_angle: float = 0.0   # world angle of the flame tongue on top of this puff
 	var spike_len: float = 1.0     # tongue length, relative to the puff radius
 
+@export var crit_chance: float = 0.0
+@export var crit_multiplier: float = 1.5
+
+const MAX_CRIT_TIER: int = 3
 @export var damage: int = 5
 @export var damage_interval: float = 0.2
 @export var flame_range: float = 150.0
@@ -35,6 +39,18 @@ class FlameParticle:
 @export_range(0.0, 1.0) var spark_chance: float = 0.06
 @export var max_particles: int = 260
 @export var additive_glow: bool = false     # off = solid cartoon flame, on = glowing flame
+
+
+@export_group("Elemental Effects")
+@export var fire_chance: float = 0.0
+@export var burn_ratio: float = 0.4
+@export var burn_tick_interval: float = 0.5
+@export var ice_chance: float = 0.0
+@export var slow_amount: float = 0.35
+@export var lightning_chance: float = 0.0
+@export var chain_count: int = 2
+@export var chain_damage_ratio: float = 0.6
+
 
 @onready var collision_polygon: CollisionPolygon2D = $CollisionPolygon2D
 @onready var visual_polygon: Polygon2D = $Polygon2D   # no longer shown, kept so the scene still works
@@ -273,6 +289,19 @@ func _draw_puff(center: Vector2, radius: float, tongue_dir: Vector2, tongue_len:
 # ------------------------------------------------
 
 func damage_enemies() -> void:
+	var effects := _get_upgrade_effects()
+
+	# Every damage pulse counts as one trigger for nth-shot upgrades.
+	var damage_multiplier := 1.0
+
+	if effects != null:
+		damage_multiplier = effects.consume_shot_damage_multiplier()
+
+	var tick_damage := maxi(
+		1,
+		roundi(damage * damage_multiplier)
+	)
+
 	for body in get_overlapping_bodies():
 		if not body.is_in_group("enemy"):
 			continue
@@ -280,4 +309,64 @@ func damage_enemies() -> void:
 		if body.has_died:
 			continue
 
-		body.take_damage(damage, 0)
+		# Critical hit.
+		var crit_tier := Gun.roll_tier(
+			crit_chance,
+			MAX_CRIT_TIER
+		)
+
+		var final_damage := tick_damage
+
+		if crit_tier > 0:
+			final_damage = roundi(
+				tick_damage * (
+					1.0 + crit_tier * (crit_multiplier - 1.0)
+				)
+			)
+
+		# Normal damage. This also triggers the player's lifesteal.
+		body.take_damage(final_damage, crit_tier)
+
+		if body.has_died:
+			continue
+
+		# FIRE: Apply burn damage over time.
+		if fire_chance > 0.0:
+			if randf_range(0.0, 100.0) < fire_chance:
+				if body.has_method("apply_burn"):
+					body.apply_burn(
+						final_damage * burn_ratio,
+						burn_tick_interval
+					)
+
+		# ICE: Slow the enemy.
+		if ice_chance > 0.0:
+			if randf_range(0.0, 100.0) < ice_chance:
+				if body.has_method("apply_slow"):
+					body.apply_slow(slow_amount)
+
+		# LIGHTNING: Chain damage to nearby enemies.
+		if lightning_chance > 0.0:
+			if randf_range(0.0, 100.0) < lightning_chance:
+				if chain_count > 0:
+					LightningChain.start(
+						body,
+						maxi(
+							1,
+							roundi(final_damage * chain_damage_ratio)
+						),
+						chain_count
+					)
+
+
+func _get_upgrade_effects() -> UpgradeEffects:
+	var player := get_tree().get_first_node_in_group("Player")
+
+	if not is_instance_valid(player):
+		return null
+
+	for child in player.get_children():
+		if child is UpgradeEffects:
+			return child as UpgradeEffects
+
+	return null
