@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bgx54swbae4j3"]
 
 [ext_resource type="Script" uid="uid://b17saqocfc5jb" path="res://scripts/weapon_pickup.gd" id="1_wxgof"]
-[ext_resource type="Texture2D" uid="uid://cpxue4e5iuloc" path="res://assets/free-guns-pixel-art/SMG-2.png" id="2_thgvg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sn8xv"]
 radius = 68.007355
@@ -10,7 +9,6 @@ radius = 68.007355
 script = ExtResource("1_wxgof")
 
 [node name="gun" type="Sprite2D" parent="." unique_id=1136581860]
-texture = ExtResource("2_thgvg")
 
 [node name="pickup_prompt" type="Label" parent="." unique_id=877148836]
 visible = false

@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bq0uv7twfdl6h" path="res://scripts/Enemy_data.gd" id="1_fynhu"]
 [ext_resource type="SpriteFrames" uid="uid://wu46m4bkw607" path="res://resources/Enemies/anim/anim_orc.tres" id="1_xabx8"]
 [ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="2_u6hwj"]
+[ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="3_nwv6g"]
+[ext_resource type="Resource" uid="uid://dpn7fffk0wid8" path="res://resources/loot_drop/loot_test.tres" id="4_qj8px"]
+[ext_resource type="Resource" uid="uid://1n1d0awtlyt8" path="res://resources/loot_drop/AK47.tres" id="5_qj8px"]
 
 [resource]
 script = ExtResource("1_fynhu")
@@ -15,4 +18,5 @@ spawn_weight = 10.0
 spawn_cost = 15.0
 enemy_scene = ExtResource("2_u6hwj")
 animated_sprite_frame = ExtResource("1_xabx8")
+loot_pool = Array[ExtResource("3_nwv6g")]([ExtResource("4_qj8px"), ExtResource("5_qj8px")])
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

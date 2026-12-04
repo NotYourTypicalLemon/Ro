@@ -728,6 +728,9 @@ func die() -> void:
 	died.emit(enemy_data.spawn_cost)
 
 	spawn_xp_coin()
+	
+	# Roll this enemy's loot drops.
+	LootDropManager.drop_loot(enemy_data, global_position)
 
 
 func spawn_xp_coin() -> void:

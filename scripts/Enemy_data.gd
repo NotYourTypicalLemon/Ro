@@ -61,3 +61,5 @@ class_name EnemyData
 ## Wait after recovering before it can dash again
 @export var dash_cooldown: float = 2.5
 
+@export_group("Loot Drops")
+@export var loot_pool: Array[LootDropEntry] = []

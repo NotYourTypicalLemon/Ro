@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootDropEntry" format=3 uid="uid://1n1d0awtlyt8"]
+
+[ext_resource type="Resource" uid="uid://de0ggmr2tcuvv" path="res://resources/Weapons/AK47.tres" id="1_enyt4"]
+[ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="1_ievb3"]
+[ext_resource type="PackedScene" uid="uid://bgx54swbae4j3" path="res://weapon_pickup.tscn" id="2_enyt4"]
+
+[resource]
+script = ExtResource("1_ievb3")
+drop_name = "AK"
+drop_scene = ExtResource("2_enyt4")
+drop_chance = 50.0
+resource_property = &"weapon_data"
+drop_resource = ExtResource("1_enyt4")
+metadata/_custom_type_script = "uid://b7mfbmsaj3igi"

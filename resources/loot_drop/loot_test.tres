@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootDropEntry" format=3 uid="uid://dpn7fffk0wid8"]
+
+[ext_resource type="PackedScene" uid="uid://bgx54swbae4j3" path="res://weapon_pickup.tscn" id="1_6bfgw"]
+[ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="1_k0jlt"]
+[ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="1_sgljc"]
+
+[resource]
+script = ExtResource("1_sgljc")
+drop_name = "SMG"
+drop_scene = ExtResource("1_6bfgw")
+drop_chance = 50.0
+resource_property = &"weapon_data"
+drop_resource = ExtResource("1_k0jlt")
+metadata/_custom_type_script = "uid://b7mfbmsaj3igi"
