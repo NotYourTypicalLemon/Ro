@@ -30,6 +30,7 @@
 [ext_resource type="Resource" uid="uid://crg4liyaecech" path="res://resources/Upgrades/kill_perma_increase_damage.tres" id="22_xfvwf"]
 [ext_resource type="Resource" uid="uid://c42c1efimlhoc" path="res://resources/Upgrades/xp_gain.tres" id="25_5b14r"]
 [ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="31_xfvwf"]
+[ext_resource type="PackedScene" uid="uid://2okij5k63hsi" path="res://pause_menu.tscn" id="32_7knny"]
 [ext_resource type="PackedScene" uid="uid://bgx54swbae4j3" path="res://weapon_pickup.tscn" id="32_dhpj7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eow3j"]
@@ -259,3 +260,5 @@ weapon_data = ExtResource("31_xfvwf")
 [node name="Weapon_pickup3" parent="." unique_id=3826110 instance=ExtResource("32_dhpj7")]
 position = Vector2(307, 161)
 weapon_data = ExtResource("31_xfvwf")
+
+[node name="PauseMenu" parent="." unique_id=1333766663 instance=ExtResource("32_7knny")]

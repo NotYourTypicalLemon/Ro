@@ -13,9 +13,16 @@ var is_moving: bool = false
 
 
 func _process(delta: float) -> void:
-	if is_moving and is_instance_valid(player):
-		move_to_player(delta)
-		check_collection()
+	if not is_moving or not is_instance_valid(player):
+		return
+
+	if player.player_current_health >= player.player_max_health:
+		player = null
+		is_moving = false
+		return
+
+	move_to_player(delta)
+	check_collection()
 
 
 func move_to_player(delta: float) -> void:
