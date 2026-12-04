@@ -6,6 +6,13 @@ class_name WeaponData
 enum WeaponType {ASSAULT_RIFLE, SNIPER_RIFLE, SHOTGUN, SPECIAL}
 @export var weapon_type: WeaponType = WeaponType.ASSAULT_RIFLE
 @export var weapon_texture: Texture2D
+@export var attack_mode: AttackMode = AttackMode.PROJECTILE
+
+enum AttackMode {
+	PROJECTILE,
+	FLAMETHROWER
+}
+
 
 
 @export_group("Combat Statistics")
@@ -34,6 +41,11 @@ enum ReloadType { MAGAZINE, PER_BULLET }
 
 @export_group("Bullet Statistics")
 @export var bullet_speed: float = 800.0
+
+@export_group("Flamethrower Statistics")
+@export var flame_range: float = 150.0
+@export var flame_width: float = 65.0
+@export var flame_damage_interval: float = 0.2
 
 @export_group("Elemental Effects")
 @export var fire_chance: float = 0            # % chance per bullet to set enemies on fire

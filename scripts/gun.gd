@@ -6,6 +6,7 @@ extends Sprite2D
 @onready var gun_point_pos: Marker2D = $gun_point_pos
 @onready var time_between_shot: Timer = $time_between_shot
 @onready var camera_2d: Camera2D = $"../../Camera2D"
+const flame_scene = preload("res://flame_stream.tscn")
 
 const bullet_scene = preload("res://bullet.tscn")
 const MIN_FIRE_INTERVAL: float = 0.05
@@ -22,7 +23,7 @@ var current_multishot_chance: float
 var current_multishot_multiplier: int
 var current_bullet_spread: float
 var current_max_piercing_count: int = 1
-
+var flame_stream: FlameStream
 var current_fire_chance: float
 var current_burn_ratio: float
 var current_burn_tick_interval: float = 0.5
@@ -65,12 +66,22 @@ func _ready() -> void:
 	current_chain_damage_ratio = weapon_data.chain_damage_ratio
 
 	time_between_shot.wait_time = current_fire_rate
+	
+	if weapon_data.attack_mode == WeaponData.AttackMode.FLAMETHROWER:
+		flame_stream = flame_scene.instantiate()
+		flame_stream.damage = current_damage
+		flame_stream.damage_interval = weapon_data.flame_damage_interval
+		flame_stream.flame_range = weapon_data.flame_range
+		flame_stream.flame_width = weapon_data.flame_width
+		add_child(flame_stream)
+		flame_stream.position = gun_point_pos.position
 
-
-# Enable or disable this weapon.
 func set_weapon_active(active: bool) -> void:
 	visible = active
 	set_process(active)
+
+	if flame_stream != null:
+		flame_stream.set_active(false)
 
 
 func _process(_delta: float) -> void:
@@ -81,7 +92,26 @@ func _on_time_between_shot_timeout() -> void:
 	can_shoot = true
 
 
+
 func shoot() -> void:
+	# Flamethrower attack
+	if weapon_data.attack_mode == WeaponData.AttackMode.FLAMETHROWER:
+		if flame_stream == null:
+			return
+
+		var should_fire := Input.is_action_pressed("shoot")
+
+		# Update damage so weapon damage upgrades apply.
+		flame_stream.damage = current_damage
+
+		# Shake the camera only when the flame first activates.
+		if should_fire and not flame_stream.is_active:
+			camera_2d.apply_shake(weapon_data.screen_shake_amount)
+
+		flame_stream.set_active(should_fire)
+		return
+
+	# Normal projectile attack
 	if Input.is_action_pressed("shoot") and can_shoot:
 		camera_2d.apply_shake(weapon_data.screen_shake_amount)
 
@@ -101,6 +131,7 @@ func shoot() -> void:
 			current_fire_rate * interval_mult
 		)
 		time_between_shot.start()
+
 
 func apply_scaled_bonus(current_stat: float, upgrade: UpgradeData, tier: int, scaling: float) -> float:
 	var upgraded_stat: float = upgrade.apply_to(current_stat, tier)

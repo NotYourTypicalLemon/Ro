@@ -29,9 +29,7 @@
 [ext_resource type="Resource" uid="uid://d1aieyxd8sllw" path="res://resources/Upgrades/kill_increase_firerate.tres" id="21_36jdj"]
 [ext_resource type="Resource" uid="uid://crg4liyaecech" path="res://resources/Upgrades/kill_perma_increase_damage.tres" id="22_xfvwf"]
 [ext_resource type="Resource" uid="uid://c42c1efimlhoc" path="res://resources/Upgrades/xp_gain.tres" id="25_5b14r"]
-[ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="31_xfvwf"]
 [ext_resource type="PackedScene" uid="uid://2okij5k63hsi" path="res://pause_menu.tscn" id="32_7knny"]
-[ext_resource type="PackedScene" uid="uid://bgx54swbae4j3" path="res://weapon_pickup.tscn" id="32_dhpj7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eow3j"]
 texture = ExtResource("6_ryrav")
@@ -247,18 +245,5 @@ visible = false
 upgrade_pool = Array[ExtResource("11_lc2xo")]([ExtResource("12_e36ub"), ExtResource("13_hb5m1"), ExtResource("14_x5p1p"), ExtResource("12_lc2xo"), ExtResource("15_qhcbd"), ExtResource("20_hb5m1"), ExtResource("18_xa8c5"), ExtResource("16_f1jbl"), ExtResource("20_bnpwn"), ExtResource("21_36jdj"), ExtResource("22_xfvwf"), ExtResource("17_vaj68"), ExtResource("18_i2p71"), ExtResource("19_xa8c5"), ExtResource("13_7sc4i"), ExtResource("14_80cx4"), ExtResource("25_5b14r")])
 
 [node name="HUD" parent="." unique_id=900023882 instance=ExtResource("15_7sc4i")]
-
-[node name="Weapon_pickup" parent="." unique_id=795274574 instance=ExtResource("32_dhpj7")]
-position = Vector2(164, 10)
-weapon_data = ExtResource("31_xfvwf")
-despawn_time = 5.0
-
-[node name="Weapon_pickup2" parent="." unique_id=861194930 instance=ExtResource("32_dhpj7")]
-position = Vector2(328, 20)
-weapon_data = ExtResource("31_xfvwf")
-
-[node name="Weapon_pickup3" parent="." unique_id=3826110 instance=ExtResource("32_dhpj7")]
-position = Vector2(307, 161)
-weapon_data = ExtResource("31_xfvwf")
 
 [node name="PauseMenu" parent="." unique_id=1333766663 instance=ExtResource("32_7knny")]

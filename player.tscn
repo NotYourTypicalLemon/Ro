@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://bql2wxn37y4oi" path="res://scripts/gun_manager.gd" id="7_nvl01"]
 [ext_resource type="Texture2D" uid="uid://cipyam5jc6fmb" path="res://assets/free-guns-pixel-art/SMG-1.png" id="8_dw050"]
 [ext_resource type="Script" uid="uid://dfd3563xsb5h0" path="res://scripts/camera_2d.gd" id="9_b26j0"]
-[ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="9_n7ghd"]
+[ext_resource type="Resource" uid="uid://qf438nsfkb02" path="res://resources/Weapons/flamethrower.tres" id="10_nvl01"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_onrkg")
@@ -365,7 +365,7 @@ script = ExtResource("7_nvl01")
 z_index = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_dw050")
-weapon_data = ExtResource("9_n7ghd")
+weapon_data = ExtResource("10_nvl01")
 
 [node name="gun_pivot" type="Marker2D" parent="." unique_id=680250932]
 position = Vector2(0, 6)

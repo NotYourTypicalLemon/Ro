@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://ball60vk0od8m"]
+
+[ext_resource type="Texture2D" uid="uid://dlrrhdkdf8stp" path="res://assets/Super Pixel Effects Gigapack (Free Version)/spritesheet/Fire/fire_looping_003A/fire_looping_003A_small_orange/spritesheet.png" id="2_w8xo6"]
+
+[sub_resource type="GDScript" id="GDScript_51dpb"]
+script/source = "
+extends Area2D
+class_name FlameProjectile
+
+@export_group(\"Movement\")
+@export var initial_speed: float = 180.0
+@export var minimum_speed: float = 20.0
+@export var deceleration: float = 400.0
+@export var lifetime: float = 0.65
+
+@export_group(\"Damage\")
+@export var damage: int = 5
+@export var damage_interval: float = 0.2
+
+@export_group(\"Visuals\")
+@export var initial_scale: float = 1.0
+@export var final_scale: float = 0.3
+
+var direction: Vector2 = Vector2.RIGHT
+var velocity: Vector2 = Vector2.ZERO
+var age: float = 0.0
+var damage_timer: float = 0.0
+
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _ready() -> void:
+	velocity = direction.normalized() * initial_speed
+
+	body_entered.connect(_on_body_entered)
+
+	if animated_sprite.sprite_frames != null:
+		animated_sprite.play()
+
+
+func _physics_process(delta: float) -> void:
+	age += delta
+
+	if age >= lifetime:
+		queue_free()
+		return
+
+	# Gradually slow down.
+	var current_speed := velocity.length()
+
+	if current_speed > minimum_speed:
+		var new_speed := maxf(
+			minimum_speed,
+			current_speed - deceleration * delta
+		)
+
+		velocity = velocity.normalized() * new_speed
+
+	position += velocity * delta
+
+	# Damage overlapping enemies periodically.
+	damage_timer += delta
+
+	if damage_timer >= damage_interval:
+		damage_timer = 0.0
+		damage_overlapping_enemies()
+
+	# Fade and shrink near the end of its lifetime.
+	var progress := clampf(age / lifetime, 0.0, 1.0)
+
+	var fade_start := 0.5
+	var fade_progress := clampf(
+		(progress - fade_start) / (1.0 - fade_start),
+		0.0,
+		1.0
+	)
+
+	modulate.a = 1.0 - fade_progress
+	scale = Vector2.ONE * lerpf(initial_scale, final_scale, progress)
+
+
+func damage_overlapping_enemies() -> void:
+	for body in get_overlapping_bodies():
+		_damage_enemy(body)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	# Deal initial damage immediately on contact.
+	_damage_enemy(body)
+
+
+func _damage_enemy(body: Node2D) -> void:
+	if not body.is_in_group(\"enemy\"):
+		return
+
+	if body.has_died:
+		return
+
+	body.take_damage(damage, 0)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sn8xv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvefd"]
+atlas = ExtResource("2_w8xo6")
+region = Rect2(0, 0, 40, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on46i"]
+atlas = ExtResource("2_w8xo6")
+region = Rect2(40, 0, 40, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1arb"]
+atlas = ExtResource("2_w8xo6")
+region = Rect2(80, 0, 40, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6r4s"]
+atlas = ExtResource("2_w8xo6")
+region = Rect2(0, 63, 40, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjthf"]
+atlas = ExtResource("2_w8xo6")
+region = Rect2(40, 63, 40, 63)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sn8xv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvefd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on46i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1arb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6r4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjthf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 14.0
+}]
+
+[node name="Flame_projectile" type="Area2D" unique_id=1720668230]
+script = SubResource("GDScript_51dpb")
+lifetime = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1907583214]
+shape = SubResource("CircleShape2D_sn8xv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1381597572]
+sprite_frames = SubResource("SpriteFrames_sn8xv")
+frame_progress = 0.16832887

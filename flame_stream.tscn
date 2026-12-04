@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct6t3kyfpq4ld"]
+
+[ext_resource type="Script" uid="uid://bhh64frqhhxx4" path="res://scripts/flame_stream.gd" id="1_4slmb"]
+
+[node name="Flame_stream" type="Area2D" unique_id=1764642434]
+script = ExtResource("1_4slmb")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1895808341]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=696121753]
