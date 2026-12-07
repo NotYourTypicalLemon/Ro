@@ -16,4 +16,5 @@ hit_frame = 3
 enemy_scene = ExtResource("2_es5t8")
 animated_sprite_frame = ExtResource("1_vi3bt")
 loot_pool = Array[ExtResource("3_aewdo")]([ExtResource("4_aewdo")])
+coin_drop_amount = 15
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

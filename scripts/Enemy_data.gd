@@ -63,3 +63,4 @@ class_name EnemyData
 
 @export_group("Loot Drops")
 @export var loot_pool: Array[LootDropEntry] = []
+@export_range(0, 50, 1) var coin_drop_amount: int = 1

@@ -22,6 +22,7 @@ func _ready() -> void:
 	bullet_life_time.start()
 
 	_build_effect_visuals()
+	_add_trail()
 
 
 func _build_effect_visuals() -> void:
@@ -41,6 +42,33 @@ func _build_effect_visuals() -> void:
 		var c: Color = EffectFx.BULLET_TINTS[kind]
 		tint += Color(c.r, c.g, c.b, 0.0)
 	modulate = Color(tint.r / kinds.size(), tint.g / kinds.size(), tint.b / kinds.size(), 1.0)
+
+
+# Ribbon trail that follows this bullet. Plain bullets get a warm yellow trail; elemental
+# bullets get their element colour (averaged if a bullet has more than one element).
+func _add_trail() -> void:
+	var scene: Node = get_tree().current_scene
+	if scene == null:
+		return
+
+	var colors: Array[Color] = []
+	if burn_ratio > 0.0:
+		colors.append(EffectFx.BULLET_TINTS[EffectFx.Kind.FIRE])
+	if slow_amount > 0.0:
+		colors.append(EffectFx.BULLET_TINTS[EffectFx.Kind.ICE])
+	if chain_jumps > 0:
+		colors.append(EffectFx.BULLET_TINTS[EffectFx.Kind.LIGHTNING])
+
+	var tint: Color = Color(1.0, 0.92, 0.55)
+	if not colors.is_empty():
+		var sum := Color(0.0, 0.0, 0.0, 1.0)
+		for c in colors:
+			sum += Color(c.r, c.g, c.b, 0.0)
+		tint = Color(sum.r / colors.size(), sum.g / colors.size(), sum.b / colors.size(), 1.0)
+	var trail := BulletTrail.new()
+	trail.target = self
+	trail.tint = tint
+	scene.add_child.call_deferred(trail)
 
 
 func _physics_process(delta: float) -> void:

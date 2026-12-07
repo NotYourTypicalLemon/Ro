@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://bql2wxn37y4oi" path="res://scripts/gun_manager.gd" id="7_nvl01"]
 [ext_resource type="Texture2D" uid="uid://cipyam5jc6fmb" path="res://assets/free-guns-pixel-art/SMG-1.png" id="8_dw050"]
 [ext_resource type="Script" uid="uid://dfd3563xsb5h0" path="res://scripts/camera_2d.gd" id="9_b26j0"]
-[ext_resource type="Resource" uid="uid://qf438nsfkb02" path="res://resources/Weapons/flamethrower.tres" id="10_nvl01"]
+[ext_resource type="Resource" uid="uid://cos63uhr626mc" path="res://resources/Weapons/SMG.tres" id="10_nvl01"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_onrkg")
@@ -325,6 +325,7 @@ z_index = 1
 script = ExtResource("1_w0hp7")
 additional_weapon_data = Array[ExtResource("2_1jxqw")]([ExtResource("3_dw050")])
 gun_hold_distance = 15.0
+base_pickup_radius = 30.0
 xp_growth_multiplier = 1.05
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1326057688]

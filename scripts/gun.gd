@@ -95,16 +95,6 @@ func _on_time_between_shot_timeout() -> void:
 
 func shoot() -> void:
 	# Flamethrower attack
-	flame_stream.fire_chance = current_fire_chance
-	flame_stream.burn_ratio = current_burn_ratio
-	flame_stream.burn_tick_interval = current_burn_tick_interval
-
-	flame_stream.ice_chance = current_ice_chance
-	flame_stream.slow_amount = current_slow_amount
-
-	flame_stream.lightning_chance = current_lightning_chance
-	flame_stream.chain_count = current_chain_count
-	flame_stream.chain_damage_ratio = current_chain_damage_ratio
 	if weapon_data.attack_mode == WeaponData.AttackMode.FLAMETHROWER:
 		if flame_stream == null:
 			return
@@ -116,7 +106,19 @@ func shoot() -> void:
 		flame_stream.crit_chance = current_crit_chance
 		flame_stream.crit_multiplier = current_crit_multiplier
 
-		# Fire rate controls how frequently the stream deals damage.
+		# Sync elemental stats.
+		flame_stream.fire_chance = current_fire_chance
+		flame_stream.burn_ratio = current_burn_ratio
+		flame_stream.burn_tick_interval = current_burn_tick_interval
+
+		flame_stream.ice_chance = current_ice_chance
+		flame_stream.slow_amount = current_slow_amount
+
+		flame_stream.lightning_chance = current_lightning_chance
+		flame_stream.chain_count = current_chain_count
+		flame_stream.chain_damage_ratio = current_chain_damage_ratio
+
+		# Fire rate controls damage pulse frequency.
 		var rate_ratio := current_fire_rate / maxf(
 			weapon_data.fire_rate,
 			MIN_FIRE_INTERVAL
@@ -138,7 +140,9 @@ func shoot() -> void:
 		camera_2d.apply_shake(weapon_data.screen_shake_amount)
 
 		var shot_tier := roll_tier(current_multishot_chance)
-		var shot_count := 1 + shot_tier * (maxi(1, current_multishot_multiplier) - 1)
+		var shot_count := 1 + shot_tier * (
+			maxi(1, current_multishot_multiplier) - 1
+		)
 
 		for n in shot_count:
 			bullet_handling()

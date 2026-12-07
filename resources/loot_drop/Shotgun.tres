@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootDropEntry" format=3 uid="uid://bni4q0tj7tu1p"]
+
+[ext_resource type="Resource" uid="uid://ctb85v5pygsol" path="res://resources/Weapons/Shotgun.tres" id="1_wxnqe"]
+[ext_resource type="PackedScene" uid="uid://bgx54swbae4j3" path="res://weapon_pickup.tscn" id="2_jpuh0"]
+[ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="3_0nn20"]
+
+[resource]
+script = ExtResource("3_0nn20")
+drop_name = "AK"
+drop_scene = ExtResource("2_jpuh0")
+drop_chance = 100.0
+resource_property = &"weapon_data"
+drop_resource = ExtResource("1_wxnqe")
+metadata/_custom_type_script = "uid://b7mfbmsaj3igi"

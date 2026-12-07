@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bcdbqj0wtd5b" path="res://enemy.tscn" id="2_u6hwj"]
 [ext_resource type="Script" uid="uid://b7mfbmsaj3igi" path="res://scripts/loot_drop_entry.gd" id="3_nwv6g"]
 [ext_resource type="Resource" uid="uid://c7c8mt0ankbkm" path="res://resources/loot_drop/health_pickup.tres" id="4_nwv6g"]
+[ext_resource type="Resource" uid="uid://bni4q0tj7tu1p" path="res://resources/loot_drop/Shotgun.tres" id="5_qj8px"]
 
 [resource]
 script = ExtResource("1_fynhu")
@@ -17,5 +18,6 @@ spawn_weight = 10.0
 spawn_cost = 15.0
 enemy_scene = ExtResource("2_u6hwj")
 animated_sprite_frame = ExtResource("1_xabx8")
-loot_pool = Array[ExtResource("3_nwv6g")]([ExtResource("4_nwv6g")])
+loot_pool = Array[ExtResource("3_nwv6g")]([ExtResource("4_nwv6g"), ExtResource("5_qj8px")])
+coin_drop_amount = 20
 metadata/_custom_type_script = "uid://bq0uv7twfdl6h"

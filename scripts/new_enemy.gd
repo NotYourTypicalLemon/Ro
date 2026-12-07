@@ -727,24 +727,30 @@ func die() -> void:
 
 	died.emit(enemy_data.spawn_cost)
 
-	spawn_xp_coin()
+	# Award XP immediately when the enemy dies.
+	var xp_player := get_tree().get_first_node_in_group("Player")
+
+	if is_instance_valid(xp_player):
+		if enemy_data != null:
+			xp_player.gain_xp(enemy_data.xp_reward)
+
+	# Drop physical coins.
+	spawn_coins()
 	
 	# Roll this enemy's loot drops.
 	LootDropManager.drop_loot(enemy_data, global_position)
 
 
-func spawn_xp_coin() -> void:
-	var coin = XP_COIN.instantiate()
+func spawn_coins() -> void:
+	if enemy_data == null:
+		return
 
-	if enemy_data != null:
-		print("Enemy XP reward: ", enemy_data.xp_reward)
+	for i in range(enemy_data.coin_drop_amount):
+		var coin := XP_COIN.instantiate()
 
-	if coin.get("current_xp_reward") != null and enemy_data != null:
-		coin.current_xp_reward = enemy_data.xp_reward
+		coin.global_position = global_position
 
-	coin.global_position = global_position
-
-	get_tree().current_scene.call_deferred("add_child", coin)
+		get_tree().current_scene.add_child.call_deferred(coin)
 
 
 func _on_despawn_after_time_timeout() -> void:

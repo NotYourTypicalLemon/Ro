@@ -5,7 +5,6 @@
 [sub_resource type="GDScript" id="GDScript_51dpb"]
 script/source = "
 extends Area2D
-class_name FlameProjectile
 
 @export_group(\"Movement\")
 @export var initial_speed: float = 180.0
